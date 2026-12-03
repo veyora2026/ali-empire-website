@@ -84,4 +84,29 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#9f988b;font-size:1
 </main>
 <footer><div class="wrap foot"><div>© <span id="year"></span> ALI EMPIRE. All rights reserved.</div><div>GLASS • INTERIOR • FURNITURE • FABRICATION • UPVC • CONSTRUCTION</div></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>
+(async function(){
+ const s=document.createElement('section');
+ s.style.cssText='padding:55px 18px;background:#0d0d0c;color:white';
+ s.innerHTML='<div style="max-width:1100px;margin:auto"><p style="color:#d8b46a">OUR WORK</p><h2>ALI EMPIRE PROJECT GALLERY</h2><div id="ali-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"></div></div>';
+ document.querySelector('footer').before(s);
+ const g=document.getElementById('ali-gallery');
+ try{
+ const r=await fetch('https://api.github.com/repos/veyora2026/ali-empire-website/contents/');
+ if(!r.ok) throw Error();
+ const files=await r.json();
+ const photos=files.filter(f=>f.type==='file' && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+ photos.forEach(f=>{
+ const card=document.createElement('div');
+ const img=document.createElement('img');
+ img.src=f.download_url;
+ img.alt=f.name;
+ img.loading='lazy';
+ img.style.cssText='width:100%;height:220px;object-fit:cover;border-radius:12px';
+ card.appendChild(img);
+ g.appendChild(card);
+ });
+ }catch(e){g.textContent='Gallery loading failed. Please check repository access.';}
+})();
+</script>
 </body></html>
